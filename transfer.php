@@ -18,11 +18,10 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
         $user = $_POST['email'];
         $pass = $_POST['password'];
        
-        $result = $con->query("select * from userAccounts where email='$user' AND password='$pass'");
-        if($result->num_rows>0)
-        { 
-          session_start();
-          $data = $result->fetch_assoc();
+        $data = check_login('userAccounts', $user, $pass);
+        if ($data)
+        {
+          start_login_session();
           $_SESSION['userId']=$data['id'];
           $_SESSION['user'] = $data;
           header('location:index.php');
@@ -75,8 +74,8 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
       </form>
       <?php if (isset($_POST['get'])) 
       {
-        $array2 = $con->query("select * from otheraccounts where accountNo = '$_POST[otherNo]'");
-        $array3 = $con->query("select * from userAccounts where accountNo = '$_POST[otherNo]'");
+        $array2 = q("select * from otheraccounts where accountNo = ?", 's', $_POST['otherNo']);
+        $array3 = q("select * from userAccounts where accountNo = ?", 's', $_POST['otherNo']);
         {
           if ($array2->num_rows > 0) 
           { $row2 = $array2->fetch_assoc();
@@ -132,7 +131,7 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
       makeTransaction('transfer',$amount,$_POST['otherNo']);
       echo "<script>alert('Transfer Successfull');window.location.href='transfer.php'</script>";
     }
-      $array = $con->query("select * from transaction where userId ");
+      $array = q("select * from transaction where userId = ?", 's', (string)$_SESSION['userId']);
       if ($array ->num_rows > 0) 
       {
          while ($row = $array->fetch_assoc()) 

@@ -11,7 +11,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <?php require 'assets/function.php'; ?>
   <?php if (isset($_GET['delete'])) 
   {
-    if ($con->query("delete from useraccounts where id = '$_GET[delete]'"))
+    if (q("delete from useraccounts where id = ?", 's', $_GET['delete']))
     {
       header("location:mindex.php");
     }
@@ -66,7 +66,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <tbody>
     <?php
       $i=0;
-      $array = $con->query("select * from useraccounts,branch where useraccounts.branch = branch.branchId");
+      $array = q("select * from useraccounts,branch where useraccounts.branch = branch.branchId");
       if ($array->num_rows > 0)
       {
         while ($row = $array->fetch_assoc())

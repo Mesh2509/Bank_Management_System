@@ -11,7 +11,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <?php require 'assets/function.php'; ?>
   <?php if (isset($_GET['delete'])) 
   {
-    if ($con->query("delete from useraccounts where id = '$_GET[id]'"))
+    if (q("delete from useraccounts where id = ?", 's', $_GET['id']))
     {
       header("location:mindex.php");
     }
@@ -47,15 +47,15 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
 <?php
 if (isset($_POST['saveAccount']))
 {
-  if (!$con->query("insert into login (email,password,type) values ('$_POST[email]','$_POST[password]','cashier')")) {
-    echo "<div claass='alert alert-success'>Failed. Error is:".$con->error."</div>";
+  if (!q("insert into login (email,password,type) values (?,?,'cashier')", 'ss', $_POST['email'], password_hash($_POST['password'], PASSWORD_DEFAULT))) {
+    echo "<div claass='alert alert-success'>Failed. Error is:".db()->error."</div>";
   }
 }
 if (isset($_GET['del']) && !empty($_GET['del']))
 {
-  $con->query("delete from login where id ='$_GET[del]'");
+  q("delete from login where id = ?", 's', $_GET['del']);
 }
-  $array = $con->query("select * from login where type='cashier'");
+  $array = q("select * from login where type='cashier'");
   
  ?>
 <div class="container">

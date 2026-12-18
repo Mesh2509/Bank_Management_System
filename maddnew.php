@@ -11,7 +11,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <?php require 'assets/function.php'; ?>
   <?php if (isset($_GET['delete'])) 
   {
-    if ($con->query("delete from useraccounts where id = '$_GET[id]'"))
+    if (q("delete from useraccounts where id = ?", 's', $_GET['id']))
     {
       header("location:mindex.php");
     }
@@ -47,8 +47,8 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
 <?php
 if (isset($_POST['saveAccount']))
 {
-  if (!$con->query("insert into useraccounts (name,cnic,accountNo,accountType,city,address,email,password,balance,source,number,branch) values ('$_POST[name]','$_POST[cnic]','$_POST[accountNo]','$_POST[accountType]','$_POST[city]','$_POST[address]','$_POST[email]','$_POST[password]','$_POST[balance]','$_POST[source]','$_POST[number]','$_POST[branch]')")) {
-    echo "<div claass='alert alert-success'>Failed. Error is:".$con->error."</div>";
+  if (!q("insert into useraccounts (name,cnic,accountNo,accountType,city,address,email,password,balance,source,number,branch) values (?,?,?,?,?,?,?,?,?,?,?,?)", 'ssssssssssss', $_POST['name'], $_POST['cnic'], $_POST['accountNo'], $_POST['accountType'], $_POST['city'], $_POST['address'], $_POST['email'], password_hash($_POST['password'], PASSWORD_DEFAULT), $_POST['balance'], $_POST['source'], $_POST['number'], $_POST['branch'])) {
+    echo "<div claass='alert alert-success'>Failed. Error is:".db()->error."</div>";
   }
   else
     echo "<div class='alert alert-info text-center'>Account added Successfully</div>";
@@ -56,7 +56,7 @@ if (isset($_POST['saveAccount']))
 }
 if (isset($_GET['del']) && !empty($_GET['del']))
 {
-  $con->query("delete from login where id ='$_GET[del]'");
+  q("delete from login where id = ?", 's', $_GET['del']);
 }
   
   
@@ -113,7 +113,7 @@ if (isset($_GET['del']) && !empty($_GET['del']))
             <select name="branch" required class="form-control input-sm">
               <option selected value="">Please Select..</option>
               <?php 
-                $arr = $con->query("select * from branch");
+                $arr = q("select * from branch");
                 if ($arr->num_rows > 0)
                 {
                   while ($row = $arr->fetch_assoc())

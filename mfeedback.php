@@ -11,7 +11,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <?php require 'assets/function.php'; ?>
   <?php if (isset($_GET['delete'])) 
   {
-    if ($con->query("delete from feedback where feedbackId = '$_GET[delete]'"))
+    if (q("delete from feedback where feedbackId = ?", 's', $_GET['delete']))
     {
       header("location:mfeedback.php");
     }
@@ -63,7 +63,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <tbody>
     <?php
       $i=0;
-      $array = $con->query("select * from useraccounts,feedback where useraccounts.id = feedback.userId");
+      $array = q("select * from useraccounts,feedback where useraccounts.id = feedback.userId");
       if ($array->num_rows > 0)
       {
         while ($row = $array->fetch_assoc())

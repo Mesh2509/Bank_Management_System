@@ -18,11 +18,10 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
         $user = $_POST['email'];
         $pass = $_POST['password'];
        
-        $result = $con->query("select * from userAccounts where email='$user' AND password='$pass'");
-        if($result->num_rows>0)
-        { 
-          session_start();
-          $data = $result->fetch_assoc();
+        $data = check_login('userAccounts', $user, $pass);
+        if ($data)
+        {
+          start_login_session();
           $_SESSION['userId']=$data['id'];
           $_SESSION['user'] = $data;
           header('location:index.php');
@@ -79,10 +78,10 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
     <?php
     if (isset($_POST['send']))
     {
-      if ($con->query("insert into feedback (message,userId) values ('$_POST[msg]','$_SESSION[userId]')")) {
+      if (q("insert into feedback (message,userId) values (?,?)", 'ss', $_POST['msg'], (string)$_SESSION['userId'])) {
         echo "<div class='alert alert-success'>Successfully send</div>";
       }else
-      echo "<div class='alert alert-danger'>Not sent Error is:".$con->error."</div>";
+      echo "<div class='alert alert-danger'>Not sent Error is:".db()->error."</div>";
     }
     
     ?>  

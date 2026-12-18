@@ -19,3 +19,11 @@ Example: Let's say you're a member of this bank management system. Here's how yo
 6. Receipt: After the transfer, you receive a digital receipt on the screen, and the transaction details are updated in your transaction history.
 
 Meanwhile, the admin (User Type 1) has the capability to oversee all these transactions, manage user accounts, and ensure the smooth functioning of the system. Overall, our Bank Management System is a prototype and it aims to provide a user-friendly and efficient platform for both bank employees (cashiers) and customers (members) to carry out their banking activities securely and conveniently.
+
+## Security notes
+
+- All SQL that uses request data goes through prepared statements (`q()` in `assets/db_helpers.php`), which closes the SQL injection holes in login, transfers, account management and notices.
+- Passwords are stored with `password_hash()` and checked with `password_verify()`. `mybank.sql` ships with hashed demo passwords; the demo logins pre-filled on the login page still work.
+- A user's statement page now lists only that user's own transactions.
+- Use a local development database only. Database credentials are still hard-coded in `assets/db_helpers.php` and the sample accounts are demo data.
+- Table names in the code are mixed case, so on Linux start MySQL/MariaDB with `lower_case_table_names=1`. The transaction inserts also assume the non-strict `sql_mode` that XAMPP uses.

@@ -79,8 +79,8 @@ if(!isset($_SESSION['cashId'])){ header('location:login.php');}
     </p>
     <?php if (isset($_POST['get'])) 
       {
-        $array2 = $con->query("select * from otheraccounts where accountNo = '$_POST[otherNo]'");
-        $array3 = $con->query("select * from userAccounts where accountNo = '$_POST[otherNo]'");
+        $array2 = q("select * from otheraccounts where accountNo = ?", 's', $_POST['otherNo']);
+        $array3 = q("select * from userAccounts where accountNo = ?", 's', $_POST['otherNo']);
         {
           if ($array2->num_rows > 0) 
           { $row2 = $array2->fetch_assoc();

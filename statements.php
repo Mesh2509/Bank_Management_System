@@ -18,11 +18,10 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
         $user = $_POST['email'];
         $pass = $_POST['password'];
        
-        $result = $con->query("select * from userAccounts where email='$user' AND password='$pass'");
-        if($result->num_rows>0)
-        { 
-          session_start();
-          $data = $result->fetch_assoc();
+        $data = check_login('userAccounts', $user, $pass);
+        if ($data)
+        {
+          start_login_session();
           $_SESSION['userId']=$data['id'];
           $_SESSION['user'] = $data;
           header('location:index.php');
@@ -67,7 +66,7 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
   </div>
   <div class="card-body">
     <?php 
-      $array = $con->query("select * from transaction where userId ");
+      $array = q("select * from transaction where userId = ?", 's', (string)$_SESSION['userId']);
       if ($array ->num_rows > 1) 
       {
          while ($row = $array->fetch_assoc()) 

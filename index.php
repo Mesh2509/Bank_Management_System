@@ -44,7 +44,7 @@ if(!isset($_SESSION['userId'])){ header('location:login.php');}
   <p  class="lead alert alert-warning"><b>Latest Notification:</b>
 
   <?php 
-      $array = $con->query("select * from notice where userId = '$_SESSION[userId]' order by date desc");
+      $array = q("select * from notice where userId = ? order by date desc", 's', (string)$_SESSION['userId']);
       if ($array->num_rows > 0)
       {
         $row = $array->fetch_assoc();

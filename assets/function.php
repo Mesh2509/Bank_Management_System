@@ -1,67 +1,64 @@
 <?php 
+require_once __DIR__ . '/db_helpers.php';
 function setBalance($amount,$process,$accountNo)
 {
-	$con = new mysqli('localhost','root','','mybank');
-	$array = $con->query("select * from userAccounts where accountNo='$accountNo'");
+	$array = q("select * from userAccounts where accountNo = ?", 's', $accountNo);
 	$row = $array->fetch_assoc();
 	if ($process == 'credit') 
 	{
-		$balance = $row['balance'] + $amount;
-		return $con->query("update userAccounts set balance = '$balance' where accountNo = '$accountNo'");
+		$balance = $row['balance'] + (float)$amount;
+		return q("update userAccounts set balance = ? where accountNo = ?", 'ss', (string)$balance, $accountNo);
 	}else
 	{
-		$balance = $row['balance'] - $amount;
-		return $con->query("update userAccounts set balance = '$balance' where accountNo = '$accountNo'");
+		$balance = $row['balance'] - (float)$amount;
+		return q("update userAccounts set balance = ? where accountNo = ?", 'ss', (string)$balance, $accountNo);
 	}
 }
 function setOtherBalance($amount,$process,$accountNo)
 {
-	$con = new mysqli('localhost','root','','mybank');
-	$array = $con->query("select * from otheraccounts where accountNo='$accountNo'");
+	$array = q("select * from otheraccounts where accountNo = ?", 's', $accountNo);
 	$row = $array->fetch_assoc();
 	if ($process == 'credit') 
 	{
-		$balance = $row['balance'] + $amount;
-		return $con->query("update otheraccounts set balance = '$balance' where accountNo = '$accountNo'");
+		$balance = $row['balance'] + (float)$amount;
+		return q("update otheraccounts set balance = ? where accountNo = ?", 'ss', (string)$balance, $accountNo);
 	}else
 	{
-		$balance = $row['balance'] - $amount;
-		return $con->query("update otheraccounts set balance = '$balance' where accountNo = '$accountNo'");
+		$balance = $row['balance'] - (float)$amount;
+		return q("update otheraccounts set balance = ? where accountNo = ?", 'ss', (string)$balance, $accountNo);
 	}
 }
 function makeTransaction($action,$amount,$other)
 {
-	$con = new mysqli('localhost','root','','mybank');
 	if ($action == 'transfer')
 	{
-		return $con->query("insert into transaction (action,debit,other,userId) values ('transfer','$amount','$other','$_SESSION[userId]')");
+		return q("insert into transaction (action,debit,other,userId) values (?,?,?,?)", 'ssss', 'transfer', (string)$amount, (string)$other, (string)$_SESSION['userId']);
 	}
 	if ($action == 'withdraw')
 	{
-		return $con->query("insert into transaction (action,debit,other,userId) values ('withdraw','$amount','$other','$_SESSION[userId]')");
+		return q("insert into transaction (action,debit,other,userId) values (?,?,?,?)", 'ssss', 'withdraw', (string)$amount, (string)$other, (string)$_SESSION['userId']);
 		
 	}
 	if ($action == 'deposit')
 	{
-		return $con->query("insert into transaction (action,credit,other,userId) values ('deposit','$amount','$other','$_SESSION[userId]')");
+		return q("insert into transaction (action,credit,other,userId) values (?,?,?,?)", 'ssss', 'deposit', (string)$amount, (string)$other, (string)$_SESSION['userId']);
 		
 	}
 }
 function makeTransactionCashier($action,$amount,$other,$userId)
 {
-	$con = new mysqli('localhost','root','','mybank');
 	if ($action == 'transfer')
 	{
-		return $con->query("insert into transaction (action,debit,other,userId) values ('transfer','$amount','$other','$userId')");
+		return q("insert into transaction (action,debit,other,userId) values (?,?,?,?)", 'ssss', 'transfer', (string)$amount, (string)$other, (string)$userId);
 	}
 	if ($action == 'withdraw')
 	{
-		return $con->query("insert into transaction (action,debit,other,userId) values ('withdraw','$amount','$other','$userId')");
+		return q("insert into transaction (action,debit,other,userId) values (?,?,?,?)", 'ssss', 'withdraw', (string)$amount, (string)$other, (string)$userId);
 		
 	}
 	if ($action == 'deposit')
 	{
-		return $con->query("insert into transaction (action,credit,other,userId) values ('deposit','$amount','$other','$userId')");
+		return q("insert into transaction (action,credit,other,userId) values (?,?,?,?)", 'ssss', 'deposit', (string)$amount, (string)$other, (string)$userId);
 		
 	}
 }

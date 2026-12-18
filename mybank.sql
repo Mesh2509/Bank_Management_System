@@ -83,11 +83,11 @@ CREATE TABLE `login` (
 --
 
 INSERT INTO `login` (`id`, `email`, `password`, `type`, `date`) VALUES
-(1, 'cashier@cashier.com', 'cashier', 'cashier', '2017-12-15 04:36:27'),
-(2, 'manager@manager.com', 'manager', 'manager', '2017-12-15 04:36:27'),
-(3, 'sadfas@gmail.com', 'sdfas', 'type', '2017-12-16 07:13:12'),
-(4, 'fkgeo@gmail.com', 'asdfsa', 'type', '2017-12-16 07:13:18'),
-(6, 'cashier2@cashier.com', 'cashier2', 'cashier', '2017-12-16 07:14:47');
+(1, 'cashier@cashier.com', '$2y$10$j1Iwu9.6bq3SQPKCH3E0we6X1SCJKQdRqdhz.DANTgoS.jYss5lWC', 'cashier', '2017-12-15 04:36:27'),
+(2, 'manager@manager.com', '$2y$10$.XGiich7myZ8/5ZlNBJmTuX7iU/teSp5KerNCO40bl1jGs1V418uy', 'manager', '2017-12-15 04:36:27'),
+(3, 'sadfas@gmail.com', '$2y$10$PMx4r1qJw7EbkIpJPTuGZOxeIQiAW9/2nzCcy7Zcu3HTjk.GQ9teG', 'type', '2017-12-16 07:13:12'),
+(4, 'fkgeo@gmail.com', '$2y$10$rIqMrcmRLmaln/.UB2xUbuwx4LRBC6fK4etN79GIA1KDc9Lcq1jQG', 'type', '2017-12-16 07:13:18'),
+(6, 'cashier2@cashier.com', '$2y$10$LXS6YIk/hPmQISqdff3TzuGuFtDHhusgbBQJGwdG5AITOcwvfTRza', 'cashier', '2017-12-16 07:14:47');
 
 -- --------------------------------------------------------
 
@@ -200,10 +200,10 @@ CREATE TABLE `useraccounts` (
 --
 
 INSERT INTO `useraccounts` (`id`, `email`, `password`, `name`, `balance`, `cnic`, `number`, `city`, `address`, `source`, `accountNo`, `branch`, `accountType`, `date`) VALUES
-(1, 'some@gmail.com', 'some', 'Fayyaz Khan', '9800', '3210375555426', '03356910260', 'Islamabad', 'Some where in isb', 'Programmer', '1005469', '1', 'Current', '2017-12-14 05:50:06'),
-(2, 'some2@gmail.com', 'some2', 'Ali khan', '16000', '3210375555343', '03356910260', 'Islamabad', 'Some where in isb', 'Programmer', '10054777', '1', 'Saving', '2017-12-14 04:50:06'),
-(6, 'realx4rd@gmail.com', 'afsdfasd', 'Fayyaz Khan', '234234', '3240338834902', '03356910260', 'Taunsa', 'Dera Ghazi Khan', 'Govt. job', '1513410739', '1', 'saving', '2017-12-16 07:52:40'),
-(7, 'realx4rd@gmail.com', 'safsadf', 'Fayyaz Khan', '12121', '3240338834902', '03356910260', 'Taunsa', 'Dera Ghazi Khan', 'Govt. job', '1513410837', '1', 'current', '2017-12-16 07:54:18');
+(1, 'some@gmail.com', '$2y$10$ycNeIIt2C5GgXZd1VpdGBeYRhOTR8qVA0d0by/augQ3SM9s3N980u', 'Fayyaz Khan', '9800', '3210375555426', '03356910260', 'Islamabad', 'Some where in isb', 'Programmer', '1005469', '1', 'Current', '2017-12-14 05:50:06'),
+(2, 'some2@gmail.com', '$2y$10$DIVR8zzjuq9.4SIPU2OZ/OoEDn3sybnJ/BsI1emJ.g1DZOQ3dswT6', 'Ali khan', '16000', '3210375555343', '03356910260', 'Islamabad', 'Some where in isb', 'Programmer', '10054777', '1', 'Saving', '2017-12-14 04:50:06'),
+(6, 'realx4rd@gmail.com', '$2y$10$VESi3K5jHXTuMUPrQnLUG.xSL6StCykBEJJAXisIQy3cXkLo/xtXO', 'Fayyaz Khan', '234234', '3240338834902', '03356910260', 'Taunsa', 'Dera Ghazi Khan', 'Govt. job', '1513410739', '1', 'saving', '2017-12-16 07:52:40'),
+(7, 'realx4rd@gmail.com', '$2y$10$RdHD0pbHF9MvC3RaRorhvOWQat/XfbxwFbJlPdZ5qxL5KDpc0AxUa', 'Fayyaz Khan', '12121', '3240338834902', '03356910260', 'Taunsa', 'Dera Ghazi Khan', 'Govt. job', '1513410837', '1', 'current', '2017-12-16 07:54:18');
 
 --
 -- Indexes for dumped tables

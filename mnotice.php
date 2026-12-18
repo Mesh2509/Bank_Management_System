@@ -11,7 +11,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   <?php require 'assets/function.php'; ?>
   <?php if (isset($_GET['delete'])) 
   {
-    if ($con->query("delete from useraccounts where id = '$_GET[id]'"))
+    if (q("delete from useraccounts where id = ?", 's', $_GET['id']))
     {
       header("location:mindex.php");
     }
@@ -45,7 +45,7 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
   </div>
 </nav><br><br><br>
 <?php 
-  $array = $con->query("select * from useraccounts where id = '$_GET[id]'");
+  $array = q("select * from useraccounts where id = ?", 's', $_GET['id']);
   $row = $array->fetch_assoc();
 
 
@@ -66,10 +66,10 @@ if(!isset($_SESSION['managerId'])){ header('location:login.php');}
       </form><?php
     if (isset($_POST['send']))
     {
-      if ($con->query("insert into notice (notice,userId) values ('$_POST[notice]','$_POST[userId]')")) {
+      if (q("insert into notice (notice,userId) values (?,?)", 'ss', $_POST['notice'], $_POST['userId'])) {
         echo "<div class='alert alert-success'>Successfully send</div>";
       }else
-      echo "<div class='alert alert-danger'>Not sent Error is:".$con->error."</div>";
+      echo "<div class='alert alert-danger'>Not sent Error is:".db()->error."</div>";
     }
     
     ?>  
